@@ -1,4 +1,4 @@
-Code used to train algorithms used in InstaRec. The Training.java class provides an example on how to set up training code.
+Code used to train algorithms used in InstaRec. The Training.java class provides an example on how to set up training code. Plots are written by default to the plots/ directory. The output path of the networks is a user specified argument -o , which should be in etc/networks/ if the networks are intended to be preserved.
 
 ## TrainingClusterFinder
 

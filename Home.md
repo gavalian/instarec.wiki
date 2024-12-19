@@ -2,6 +2,15 @@ Welcome to the InstaRec wiki!
 
 The aim of this repository is to provide software for the CLAS12 online reconstruction framework: InstaRec.
 
+The software is written in Java, and compiled with Maven. The repository is organised as follows:
+* pom.xml - file used to compile the code
+* documents/ - written resources such as CHEP proceedings or publications.
+* etc/networks - neural networks used in InstaRec
+* src - source code:
+> sss
+* plots - Empty directory, present by default for the output of validation tools
+
+
 Please find further reading material below:
 * [G. Gavalian, P. Thomadakis, A. Angelopoulos, N. Chrisochoides, R. De Vita, V. Ziegler, CLAS12 Track Reconstruction with Artificial Intelligence, arXiv e-prints arXiv:2202.06869v3 (2022).](https://arxiv.org/abs/2202.06869)
 * [P. Thomadakis, A. Angelopoulos, G. Gavalian, and N. Chrisochoides, Using Machine Learning for Particle Track Identification in the CLAS12 Detector, Comp. Phys. Comm. 276, 108360 (2022).](https://www.sciencedirect.com/science/article/pii/S0010465522000790?via%3Dihub)

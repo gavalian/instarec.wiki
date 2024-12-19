@@ -7,7 +7,8 @@ The software is written in Java, and compiled with Maven. The top level of the r
 * documents/ - written resources such as CHEP proceedings or publications.
 * etc/networks - neural networks used in InstaRec
 * src - source code
-* plots - Empty directory, present by default for the output of validation tools
+* plots - Empty directory, present by default for the output of validation tools (do not commit your plots)
+* training_data - Empty directory, present by default for the output of training data providers (do not commit your data)
 
 The source code found in src/main/java/j4np/instarec is organised as follows:
 * workers - code used to the process data in HIPO or evio format. These implement InstaRec.

@@ -18,6 +18,13 @@ The source code found in src/main/java/j4np/instarec is organised as follows:
 
 
 Please find further reading material below:
+* [V.D. Burkert, et al., The CLAS12 Spectrometer at Jefferson Laboratory, Nucl. Inst. Methods A 959 163419 (2020).](https://www.sciencedirect.com/science/article/pii/S0168900220300243)
+* [M.D. Mestayer, et al., The CLAS12 drift chamber system, Nucl. Inst. Methods A 959 163518 (2020).] (https://www.sciencedirect.com/science/article/pii/S016890022030111X)
+* [V. Ziegler et al., The CLAS12 software framework and event reconstruction, Nucl. Instrum. Methods A A 959 163472 (2020).](https://www.sciencedirect.com/science/article/pii/S0168900220300784)
+* [Y.G. Sharabian, et al., The CLAS12 high threshold Cherenkov counter, Nucl. Inst. Methods A 968 163824 (2020).](https://www.sciencedirect.com/science/article/pii/S0168900220303466)
+* [G. Asryan, et al., The CLAS12 forward electromagnetic calorimeter, Nucl. Inst. Methods A 959 163425 (2020).](https://www.sciencedirect.com/science/article/pii/S0168900220300309)
+* [D.S. Carman, et al., The CLAS12 Forward Time-of-Flight system, Nucl Inst. Methods A 960 163629 (2020).](https://www.sciencedirect.com/science/article/pii/S0168900220302102)
+* [B. Raydo, et al., The CLAS12 Trigger System, Nucl. Instrum. Methods A 960 163529 (2020).](https://www.sciencedirect.com/science/article/pii/S0168900220301182)
 * [G. Gavalian, P. Thomadakis, A. Angelopoulos, N. Chrisochoides, R. De Vita, V. Ziegler, CLAS12 Track Reconstruction with Artificial Intelligence, arXiv e-prints arXiv:2202.06869v3 (2022).](https://arxiv.org/abs/2202.06869)
 * [P. Thomadakis, A. Angelopoulos, G. Gavalian, and N. Chrisochoides, Using Machine Learning for Particle Track Identification in the CLAS12 Detector, Comp. Phys. Comm. 276, 108360 (2022).](https://www.sciencedirect.com/science/article/pii/S0010465522000790?via%3Dihub)
 * [P. Thomadakis, A. Angelopoulos, G. Gavalian, and N. Chrisochoides, De-Noising Drift Chambers in CLAS12 Using Convolutional Auto Encoders, Comp. Phys. Comm. 271, 108201 (2022).](https://www.sciencedirect.com/science/article/pii/S0010465521003131?via%3Dihub)

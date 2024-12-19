@@ -1,1 +1,14 @@
-dsfdsf
+Workers are designed to implement the online reconstruction framework. Each worker is designed for a specific task, eg the converter worker is used to convert data from the bank data format to the leaf data format. The code for workers should be kept as efficient and succinct as possible as they will be required to be fast when deployed online. A list of the existing workers at the time of writing is found below.
+
+Workers can be run with the Run*** files. For example, RunApp.java runs the workers that would be used online. Running the workers is parallelised using the DataActorStream class. These classes can also be used for benchmarking as shown [here](https://github.com/gavalian/instarec/blob/e10eba290d6a3a0189d18f20c8d08173e8a95428/src/main/java/j4np/instarec/workers/RunAppValidation.java#L77). A list of the existing workers at the time of writing is found below.
+
+# List of Workers:
+
+## ClusterFinderWorkerECAL
+Aims to associate track candidates to hits in the ECAL. Tracks are provided by the TrackFinderWorker (implemented in j4np) and written out in the 32000,1 bank. The ECAL worker will then load in neural networks capable of predicting the position of cluster peaks in each layer of the ECAL. The network will predict the positions as strip numbers. Given this cluster position, the ECAL worker will then scan the ECAL bank to find all hits that could belong to the cluster. This relies on a `clsize` parameter that dictates how large the cluster should be by allowing hits within a distance `clsize` from the predicted position. The ECAL worker will then create the output bank 32200, 2 that has 9 rows for each track candidate eg one row per layer in the ECAL. Each row contains the track bank row for matching between tracks and clusters, the sector, the ECAL layer, the predicted position (in strips), the energy in cluster and the number of strips in the cluster.
+
+## ClusterFinderWorkerFTOF
+**Preliminary** Aims to associate track candidates to hits in the FTOF. The FTOF worker will then load in neural networks capable of predicting the position of cluster peaks in panel 1-b of the FTOF (layer 2). The network will predict the positions as component numbers. It will also predict the path to the FTOF hit. Given this cluster position, the FTOF worker will then scan the FTOF bank to find all hits that could belong to the cluster. This relies on a `clsize` parameter that dictates how large the cluster should be by allowing hits within a distance `clsize` from the predicted position. This parameter is currently set to 1 should be further optimised. The FTOF worker will then create the output bank 32200,3 that has 1 row for each track candidate eg based on panel 1-b. This could be expanded to all FTOF layers. Each row contains the track bank row for matching between tracks and clusters, the sector, the FTOF layer (only 2 for now), the predicted position (in component), the predicted path, the average energy between left and right counters and the average time between left and right counters.
+
+## ConverterWorker
+

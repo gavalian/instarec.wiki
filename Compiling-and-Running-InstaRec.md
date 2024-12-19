@@ -5,7 +5,7 @@ The InstaRec code is compiled with maven, using the pom.xml file. The pom file r
 To run the main function of a specific class you can change [the main class specified in the pom file](https://github.com/gavalian/instarec/blob/e10eba290d6a3a0189d18f20c8d08173e8a95428/pom.xml#L40). Note that certain classes will take in arguments which should be passed at run time as showed below. They may also require data files whose path are hardcoded in their main functions and should be changed. To go through the whole chain of training and validating the InstaRec algorithms, the following scripts can be set as the main classes:
 * RunAppCFTraining - create the dataset & train the ECAL & FTOF cluster finder algorithm
 * RunAppElPIDTraining - create the dataset & train the electron PID algorithm
-* RunAppValidation - produce validation plots
+* RunAppValidation - produce a HIPO containing the output of InstaRec algorithms and produce validation plots
 
 ## Useful commands
 

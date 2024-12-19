@@ -7,7 +7,7 @@ The software is written in Java, and compiled with Maven. The repository is orga
 * documents/ - written resources such as CHEP proceedings or publications.
 * etc/networks - neural networks used in InstaRec
 * src - source code:
-> sss
+\t *
 * plots - Empty directory, present by default for the output of validation tools
 
 

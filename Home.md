@@ -14,5 +14,5 @@ The source code found in src/main/java/j4np/instarec is organised as follows:
 * workers - code used to the process data in HIPO or evio format. These implement InstaRec.
 * data - data providers used to parse HIPO files produced by the workers into training data.
 * networks - code used to train the AI/ML algorithms in InstaRec.
-* validation - code used to validate the training and online reconstruction.
+* validation - code used to validate the online reconstruction.
 

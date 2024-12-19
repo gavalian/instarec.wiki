@@ -7,6 +7,8 @@ To run the main function of a specific class you can change [the main class spec
 * RunAppElPIDTraining - create the dataset & train the electron PID algorithm
 * RunAppValidation - produce validation plots
 
+## Useful commands
+
 The code can be compiled with eg:
 ```
 mvn install

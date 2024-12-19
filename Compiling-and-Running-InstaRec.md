@@ -7,15 +7,20 @@ To run the main function of a specific class you can change [the main class spec
 The code can be compiled with eg:
 ```mvn install
 mvn install -U
-mvn package ```
+mvn package
+```
 
 NB: the -U option will update libraries.
 
 The code can then be run with eg:
-       java -jar target/instarec-1.1.1-jar-with-dependencies.jar
+```
+java -jar target/instarec-1.1.1-jar-with-dependencies.jar
+```
 
 To pass an argument when running the code you can do eg:
-       java -jar target/instarec-1.1.1-jar-with-dependencies.jar arg
+```java -jar target/instarec-1.1.1-jar-with-dependencies.jar arg
+```
 
 Certain classes require certain arguments, eg an output path 'o'. You can run these with eg:
-       java -jar target/instarec-1.1.1-jar-with-dependencies.jar -o /output/path/
+```java -jar target/instarec-1.1.1-jar-with-dependencies.jar -o /output/path/
+```

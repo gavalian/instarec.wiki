@@ -1,6 +1,6 @@
 Workers are designed to implement the online reconstruction framework. Each worker is designed for a specific task, eg the converter worker is used to convert data from the bank data format to the leaf data format. The code for workers should be kept as efficient and succinct as possible as they will be required to be fast when deployed online. A list of the existing workers at the time of writing is found below.
 
-Workers can be run with the Run*** files. For example, RunApp.java runs the workers that would be used online. Running the workers is parallelised using the DataActorStream class. These classes can also be used for benchmarking as shown [here](https://github.com/gavalian/instarec/blob/e10eba290d6a3a0189d18f20c8d08173e8a95428/src/main/java/j4np/instarec/workers/RunAppValidation.java#L77). A list of the existing workers at the time of writing is found below.
+Workers can be run with the Run*** files. For example, RunApp.java runs the workers that would be used online. Running the workers is parallelised using the DataActorStream class. These classes can also be used for benchmarking as shown [here](https://github.com/gavalian/instarec/blob/e10eba290d6a3a0189d18f20c8d08173e8a95428/src/main/java/j4np/instarec/workers/RunAppValidation.java#L77). A list of the existing runners at the time of writing is found below.
 
 # List of Workers:
 
@@ -23,4 +23,22 @@ Used only for training and validation purposes. The aim is to create a bank that
 Used to implement the online electron PID algorithm. The worker uses the ECAL and FTOF banks created by other workers along with the online tracking bank and the converted HTCC bank to parse information needed to identify electrons. This information is then passed to a neural network to identify electrons. The ElPIDWorker will then create the output bank 32200, 1 that has one row for each online track candidate. The bank will contain the online equivalents to the ConverterWorkerParticleCFTraining. Each row has in order the track bank row for matching between tracks and clusters, predicted pid, the output pid probability from the network, the sector, charge, beta, the online px, py, pz and vx, vy, vz, the track's 6 average wire positions, the predicted ECAL cluster positons in all 9 layers (NB: this is written in strips), the predicted FTOF path/time/component and the HTCC sum ADC in the same sector as the track, the sector before, and the sector after. 
 
 ### NB: The ElPIDWorker only works for electrons, and so a pid is only predicted for tracks with negative charge. Tracks with positive charge are assigned PID 211 and probability 0.5 by default. Negative tracks that are not identified as electrons are assigned PID -211. A threshold on the output pid probability is used to assign the PID for negative tracks. At the moment any negative particle with a probability above 0.1, non empty HTCC in sectors before, after and same sector as the track, non 0 predicted FTOF path, and non 0 energy deposition in the ECAL is assigned PID 11 (ie called an electron). Future workers should modify the output bank to assign hadron PIDs other than 211/-211.
+
+# List of Runners:
+
+## RunApp
+Implements all workers that will be used online (+ the ConverterWorker) eg: ConverterWorker, DriftChamberWorker, TrackFinderWorker, ClusterFinderWorkerECAL, ClusterFinderWorkerFTOF, ElPIDWorker. Should be used as an example on how to write a runner. Creates an output file called w.h5 with the new banks.
+[Needs to be modified to be passed an input file path.](https://github.com/gavalian/instarec/blob/e10eba290d6a3a0189d18f20c8d08173e8a95428/src/main/java/j4np/instarec/workers/RunApp.java#L45)
+
+## RunAppCFTraining
+Implements all workers needed to train the cluster finding algorithms eg: ConverterWorker, DriftChamberWorker, TrackFinderWorker, ConverterWorkerParticleCFTraining. Creates an output file called w.h5 with the new banks. This file is then passed to the cluster matching data provider to parse the new banks into csv files for training, which are also passed to cluster matching trainer. This will output trained models at etc/networks/clusterfinder/ and training validation plots in the plots/ directory.
+[Needs to be modified to be passed an input file path.](https://github.com/gavalian/instarec/blob/e10eba290d6a3a0189d18f20c8d08173e8a95428/src/main/java/j4np/instarec/workers/RunAppCFTraining.java#L50)
+
+## RunAppElPIDTraining
+Implements all workers needed to train the electron PID algorithm eg: ConverterWorker, DriftChamberWorker, TrackFinderWorker, ClusterFinderWorkerECAL, ClusterFinderWorkerFTOF, ConverterWorkerParticleCFTraining. Creates an output file called w.h5 with the new banks. This file is then passed to the electron PID data provider to parse the new banks into csv files for training, which are also passed to electron PID trainer. This will output trained models at etc/networks/ElPID/ and training validation plots in the plots/ directory.
+[Needs to be modified to be passed an input file path.](https://github.com/gavalian/instarec/blob/e10eba290d6a3a0189d18f20c8d08173e8a95428/src/main/java/j4np/instarec/workers/RunAppElPIDTraining.java#L50)
+
+## RunAppValidation
+Implements all workers that will be used online (+ the ConverterWorker) and the ConverterWorkerParticleCFTraining to validate the online chain (see RunApp for list of workers). Creates an output file called w.h5 with the new banks. This file is then passed to the validators who create validation plots outputted at plots/ .
+[Needs to be modified to be passed an input file path.](https://github.com/gavalian/instarec/blob/e10eba290d6a3a0189d18f20c8d08173e8a95428/src/main/java/j4np/instarec/workers/RunAppValidation.java#L48)
 

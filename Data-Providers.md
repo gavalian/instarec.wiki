@@ -9,10 +9,10 @@ This creates output csv files with the ECAL and FTOF cluster finding training da
 ##ElPIDDataProvider
 
 This creates output csv files with the electron PID training data. The aim of the associated algorithm is to predict whether a negative track belongs to an electron or any other particle type. The data provider requires a hipo file with banks created by the ConverterWorkerParticleCFTraining (32200,99), the ClusterFinderWorkerECAL (322000,2) and the ConverterWorkerHTCC (32200,98). The training data will contain in total 51 variables associated to a track that are used to identify particles as electrons or not. These are (in order):
-* The energy in the PCAL, ECIN, ECOUT (3 features)
+* The energy deposition in the PCAL, ECIN, ECOUT (3 features)
 * The position of clusters in each layer of the ECAL (9 features)
 * The number of strips in clusters in each layer of the ECAL (9 features)
 * The average wire position in each DC superlayer (6 features)
 * The ADC value in each HTCC mirror in the same sector as the track, the sector before and the sector after (24 features)
 
-Added to these 51 features are two labels. The first is 0 if a track belongs to an electron, 1 otherwise. The second label is the opposite of the first. The output files are balanced to have as many tracks belonging to electrons as tracks belonging to non electrons. The output csv files will contain a maximum of N rows (which can be modified in the code, set to 300000 by default). Output files are for all particles and for particles in a specific sector.
+Added to these 51 features are two labels. The first is 0 if a track belongs to an electron, 1 otherwise. The second label is the opposite of the first. Some requirements are placed on these particles. First the track must be negatively charged and matched to a REC::Particle in the CLAS12 forward detector. The tracks must have non zero total energy deposition to ensure they are matched to a cluster in the ECAL. For electrons, the sectors before, after and containing the track must have non zero HTCC ADC. Issues in the REC PID mis-identify electrons as non electrons. These can be flagged and removed from the training data by removing non-electrons that have a neutral within 0.5 degrees in polar angular distance. The output files are balanced to have as many tracks belonging to electrons as tracks belonging to non electrons. The output csv files will contain a maximum of N rows (which can be modified in the code, set to 300000 by default). Output files are for all particles and for particles in a specific sector.

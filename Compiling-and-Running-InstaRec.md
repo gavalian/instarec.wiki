@@ -16,4 +16,4 @@ To pass an argument when running the code you can do eg:
 > java -jar target/instarec-1.1.1-jar-with-dependencies.jar arg
 
 Certain classes require certain arguments, eg an output path 'o'. You can run these with eg:
-java -jar target/instarec-1.1.1-jar-with-dependencies.jar -o /output/path/
+> java -jar target/instarec-1.1.1-jar-with-dependencies.jar -o /output/path/
